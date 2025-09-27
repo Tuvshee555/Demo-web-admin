@@ -1,52 +1,54 @@
-/* eslint-disable jsx-a11y/alt-text */
-/* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
-import { Button } from "./ui/button";
-import { useState } from "react";
+// "use client";
 
-export const Sidebar = ({ setPage }: { setPage: (value: string) => void }) => {
-  const [activePage, setActivePage] = useState("Food-menu");
+// import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+// import { Button } from "@/components/ui/button";
+// import { Menu, Box, Package } from "lucide-react";
+// import { useState } from "react";
 
-  const handleClick = (page: string) => {
-    setActivePage(page); // Set the active page when a button is clicked
-    setPage(page); // Pass the active page to the parent component
-  };
+// interface CompactSidebarProps {
+//   setPage: (page: string) => void;
+// }
 
-  return (
-    <div className="w-[205px] h-full p-[36px] flex flex-col border-r border-gray-300">
-      <div>
-        <Link href={""} className="flex items-center mb-[25px]">
-          <img src="/order.png" className="w-[36px] h-[30px]" />
-          <div className="ml-2">
-            <div className="text-[18px] font-semibold">NomNom</div>
-            <div className="text-[12px] font-medium text-[#71717a]">
-              Swift delivery
-            </div>
-          </div>
-        </Link>
-        <div className="flex flex-col gap-[8px] text-gray-700">
-          <Button
-            onClick={() => handleClick("Food-menu")}
-            className={
-              activePage === "Food-menu"
-                ? "bg-blue-500 text-white rounded-[6px]"
-                : "rounded-[6px]"
-            }
-          >
-            Food menu
-          </Button>
-          <Button
-            onClick={() => handleClick("Orders")}
-            className={
-              activePage === "Orders"
-                ? "bg-blue-500 text-white rounded-[6px]"
-                : "rounded-[6px]"
-            }
-          >
-            Orders
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-};
+// export const CompactSidebar = ({ setPage }: CompactSidebarProps) => {
+//   const [activePage, setActivePage] = useState("Food-menu");
+
+//   const handlePage = (page: string) => {
+//     setActivePage(page);
+//     setPage(page);
+//   };
+
+//   return (
+//     <Sheet>
+//       <SheetTrigger asChild>
+//         <Button variant="outline" className="m-4 p-2">
+//           <Menu />
+//         </Button>
+//       </SheetTrigger>
+
+//       <SheetContent side="left" className="w-64 p-6 bg-white">
+//         <h2 className="text-xl font-semibold mb-6">Navigation</h2>
+//         <div className="flex flex-col gap-2">
+//           <Button
+//             variant="ghost"
+//             className={`justify-start rounded-md ${
+//               activePage === "Food-menu" ? "bg-blue-500 text-white" : ""
+//             }`}
+//             onClick={() => handlePage("Food-menu")}
+//           >
+//             <Box className="mr-2 w-4 h-4" /> Food Menu
+//           </Button>
+
+//           <Button
+//             variant="ghost"
+//             className={`justify-start rounded-md ${
+//               activePage === "Orders" ? "bg-blue-500 text-white" : ""
+//             }`}
+//             onClick={() => handlePage("Orders")}
+//           >
+//             <Package className="mr-2 w-4 h-4" /> Orders
+//           </Button>
+//         </div>
+//       </SheetContent>
+//     </Sheet>
+//   );
+// };
